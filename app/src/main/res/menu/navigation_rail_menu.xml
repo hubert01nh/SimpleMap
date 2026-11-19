@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/nav_map"
+        android:icon="@android:drawable/ic_dialog_map"
+        android:title="Mapa"/>
+
+    <item
+        android:id="@+id/nav_weather"
+        android:icon="@android:drawable/ic_menu_today"
+        android:title="Pogoda"/>
+
+    <item
+        android:id="@+id/nav_saved"
+        android:icon="@android:drawable/ic_menu_save"
+        android:title="Zapisane"/>
+
+</menu>

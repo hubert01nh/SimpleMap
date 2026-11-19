@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">SimpleMap</string>
+
+    <string name="toolbar_main">Mapa</string>
+    <string name="toolbar_weather">Pogoda</string>
+    <string name="toolbar_saved">Zapisane</string>
+</resources>

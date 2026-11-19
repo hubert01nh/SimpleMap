@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="toolbar_main">#70A0FF</color>
+    <color name="toolbar_text">#050F28</color>
+
+    <color name="toolbar_weather">#D9006F</color>
+    <color name="toolbar_text2">#16050B</color>
+
+    <color name="toolbar_saved">#D0C15A</color>
+    <color name="toolbar_text3">#222F0A</color>
+</resources>
