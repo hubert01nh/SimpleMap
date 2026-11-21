@@ -2,6 +2,11 @@
   <dictionary name="project">
     <words>
       <w>Mapa</w>
+      <w>Pomiaru</w>
+      <w>Siatke</w>
+      <w>koordynaty</w>
+      <w>wyswietl</w>
+      <w>zrodlo</w>
     </words>
   </dictionary>
 </component>

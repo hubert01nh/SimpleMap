@@ -37,8 +37,8 @@ dependencies {
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
-    //noinspection UseTomlInstead
-    implementation("org.osmdroid:osmdroid-android:6.1.20")
+    implementation(libs.swiperefreshlayout)
+    implementation(libs.osmdroid.android)
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)

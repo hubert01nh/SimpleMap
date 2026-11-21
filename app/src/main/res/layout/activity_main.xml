@@ -1,48 +1,105 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/layout_main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    android:orientation="vertical"
+    android:orientation="horizontal"
     tools:context=".MainActivity">
 
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/toolbar_main"
-        android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="@color/toolbar_main"
-        app:title="@string/toolbar_main"
-        app:titleTextColor="@color/toolbar_text" />
+    <com.google.android.material.navigationrail.NavigationRailView
+        android:id="@+id/navigation_rail_main"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:background="@color/railway_main"
+        app:menu="@menu/navigation_rail_menu"
+        app:expandedMaxWidth="196dp"
+        app:expanded="true"
+        app:menuGravity="center"
+        app:headerLayout="@layout/navigation_rail_header_main"
+        app:labelVisibilityMode="labeled" />
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
         android:layout_weight="1"
-        android:orientation="horizontal">
+        android:orientation="vertical">
 
-        <com.google.android.material.navigationrail.NavigationRailView
-            android:id="@+id/navigation_rail"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            app:labelVisibilityMode="labeled"
-            app:menu="@menu/navigation_rail_menu" />
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar_main"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/toolbar_main"
+            app:title="@string/toolbar_main"
+            app:titleTextColor="@color/toolbar_text" />
 
-        <FrameLayout
-            android:id="@+id/content_container"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1">
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipeRefreshLayout"
+            android:layout_width="match_parent"
+            android:layout_height="96dp">
 
-            <org.osmdroid.views.MapView
-                android:id="@+id/mapView"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent" />
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="8dp">
 
-        </FrameLayout>
+                <TextView
+                    android:id="@+id/zrodlo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Źródło: nieznane"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/nieznane_niewykryto"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <TextView
+                    android:id="@+id/koordynaty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Koordynaty: nieznane"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/nieznane_niewykryto"
+                    android:maxLines="1"
+                    android:ellipsize="end"/>
+
+                <TextView
+                    android:id="@+id/internet"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Łączność internetu: nie wykryto"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/nieznane_niewykryto"
+                    android:maxLines="1"
+                    android:ellipsize="end"/>
+
+                <TextView
+                    android:id="@+id/gps"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Łączność GPS: nie wykryto"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/nieznane_niewykryto"
+                    android:maxLines="1"
+                    android:ellipsize="end"/>
+
+            </LinearLayout>
+
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+        <org.osmdroid.views.MapView
+            android:id="@+id/mapView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            tilesource="Mapnik" />
 
     </LinearLayout>
 

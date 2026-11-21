@@ -1,42 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-xmlns:app="http://schemas.android.com/apk/res-auto"
-xmlns:tools="http://schemas.android.com/tools"
-android:id="@+id/layout_weather"
-android:layout_width="match_parent"
-android:layout_height="match_parent"
-android:fitsSystemWindows="true"
-android:orientation="vertical"
-tools:context=".WeatherActivity">
-
-<androidx.appcompat.widget.Toolbar
-    android:id="@+id/toolbar_weather"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layout_weather"
     android:layout_width="match_parent"
-    android:layout_height="?attr/actionBarSize"
-    app:title="@string/toolbar_weather"
-    android:background="@color/toolbar_weather"
-    app:titleTextColor="@color/toolbar_text2" />
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="horizontal"
+    tools:context=".WeatherActivity">
+
+    <com.google.android.material.navigationrail.NavigationRailView
+        android:id="@+id/navigation_rail_weather"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:background="@color/railway_weather"
+        app:menu="@menu/navigation_rail_menu"
+        app:expandedMaxWidth="196dp"
+        app:expanded="true"
+        app:menuGravity="center"
+        app:headerLayout="@layout/navigation_rail_header_weather"
+        app:labelVisibilityMode="labeled" />
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
         android:layout_weight="1"
-        android:orientation="horizontal">
+        android:orientation="vertical">
 
-        <com.google.android.material.navigationrail.NavigationRailView
-            android:id="@+id/navigation_rail"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            app:labelVisibilityMode="labeled"
-            app:menu="@menu/navigation_rail_menu" />
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar_weather"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/toolbar_weather"
+            app:title="@string/toolbar_weather"
+            app:titleTextColor="@color/toolbar_text2" />
 
-        <FrameLayout
+        <LinearLayout
             android:id="@+id/content_container"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1">
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:orientation="vertical">
 
-        </FrameLayout>
+        </LinearLayout>
 
     </LinearLayout>
 

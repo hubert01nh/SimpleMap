@@ -5,16 +5,27 @@
     <item
         android:id="@+id/nav_map"
         android:icon="@android:drawable/ic_dialog_map"
+        android:iconTint="@color/toolbar_main"
+        android:iconTintMode="add"
         android:title="Mapa"/>
 
     <item
         android:id="@+id/nav_weather"
         android:icon="@android:drawable/ic_menu_today"
+        android:iconTint="@color/toolbar_weather"
+        android:iconTintMode="add"
         android:title="Pogoda"/>
 
     <item
         android:id="@+id/nav_saved"
         android:icon="@android:drawable/ic_menu_save"
+        android:iconTint="@color/toolbar_saved"
+        android:iconTintMode="add"
         android:title="Zapisane"/>
+
+    <item
+        android:id="@+id/nav_settings"
+        android:icon="@android:drawable/ic_menu_manage"
+        android:title="Aplikacja"/>
 
 </menu>

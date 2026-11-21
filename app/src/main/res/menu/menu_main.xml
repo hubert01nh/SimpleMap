@@ -7,6 +7,16 @@
         android:title="Udostępnij lokalizację"/>
 
     <item
+        android:id="@+id/menu_main_grid_lines"
+        android:icon="@android:drawable/ic_menu_mapmode"
+        android:title="Przełącz siatkę geograficzną"/>
+
+    <item
+        android:id="@+id/menu_main_archival"
+        android:icon="@android:drawable/ic_menu_help"
+        android:title="Logi odczytów lokalizacji"/>
+
+    <item
         android:id="@+id/menu_main_settings"
         android:icon="@android:drawable/ic_menu_info_details"
         android:title="Ustawienia lokalizacji"/>

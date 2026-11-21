@@ -5,10 +5,17 @@
 
     <color name="toolbar_main">#70A0FF</color>
     <color name="toolbar_text">#050F28</color>
+    <color name="railway_main">#4985FF</color>
 
     <color name="toolbar_weather">#D9006F</color>
     <color name="toolbar_text2">#16050B</color>
+    <color name="railway_weather">#800846</color>
 
     <color name="toolbar_saved">#D0C15A</color>
     <color name="toolbar_text3">#222F0A</color>
+    <color name="railway_saved">#8A7E1E</color>
+
+    <color name="nieznane_niewykryto">#FF9D00</color>
+    <color name="brak_blad_wykrycia">#E72E19</color>
+    <color name="polaczenie_wykryto">#2CC359</color>
 </resources>
