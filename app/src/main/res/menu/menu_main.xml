@@ -12,6 +12,11 @@
         android:title="Przełącz siatkę geograficzną"/>
 
     <item
+        android:id="@+id/menu_main_save_coordinates"
+        android:icon="@android:drawable/ic_menu_save"
+        android:title="Zapisz koordynaty mapy"/>
+
+    <item
         android:id="@+id/menu_main_archival"
         android:icon="@android:drawable/ic_menu_help"
         android:title="Logi odczytów lokalizacji"/>
