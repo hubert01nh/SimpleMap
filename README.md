@@ -13,3 +13,16 @@ Providerzy, wg dostępności i uprawnień:
 | `updateCoordinates()`    | odświeżanie lokalizacji, markera oraz koordynatów <br/>|
 | `updateProvider()`       | odświeżanie obecnego providera oraz textView <br/>|
 | `@onLocationChanged()`   | wywołuje odświeżanie markera oraz ponowne czytanie lokalizacji <br/>|
+
+# *pogoda*
+
+Pobieranie danych pogodowych za pomocą HttpURLConnection:
+- URL.openConnection()
+- setRequestMethod()
+- getInputStream()
+
+| metoda | robi |
+|---|---|
+| `loadWeather()`             | uruchamia żądanie i zmienia textView na zformatowaną odpowiedź <br/>|
+| `formatWeather()`           | formatuje odpowiedź na String użyty w textView <br/>|
+| `HttpRequest.executeGet()`  | zwraca odpowiedź z serwera <br/>|

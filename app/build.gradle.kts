@@ -2,6 +2,15 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
+val openWeatherApiKey = rootProject.file(".env").takeIf{ it.exists() }
+    ?.readLines()
+    ?.firstOrNull {
+        it.trim().startsWith("OPENWEATHER_API_KEY ")
+    }
+    ?.substringAfter("OPENWEATHER_API_KEY ")
+    ?.trim()
+    .orEmpty()
+
 android {
     namespace = "com.simpleMap.hubertN"
     compileSdk {
@@ -13,9 +22,13 @@ android {
         minSdk = 28
         targetSdk = 37
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "0.2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "OPENWEATHER_API_KEY", "\"$openWeatherApiKey\"")
+    }
+    buildFeatures {
+        buildConfig = true
     }
 
     buildTypes {
@@ -24,6 +37,9 @@ android {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
     compileOptions {
