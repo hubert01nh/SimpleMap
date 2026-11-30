@@ -58,6 +58,7 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
     private boolean askedForPermissions = false;
     protected boolean wyswietlSiatke = false;
     private LatLonGridlineOverlay2 gridlineOverlay;
+    IMapController mapController;
     private MapView mapView;
     private Marker marker;
     private NavigationRailView navigationRail;
@@ -101,7 +102,7 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
         mapView.setVerticalMapRepetitionEnabled(false);
         mapView.setHorizontalMapRepetitionEnabled(false);
 
-        IMapController mapController = mapView.getController();
+        mapController = mapView.getController();
         mapController.setZoom(8.0);
         GeoPoint startPoint = new GeoPoint(52.0, 19.0);
         mapController.setCenter(startPoint);
@@ -430,6 +431,7 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
             GeoPoint position = new GeoPoint(lastReceivedLocation.getLatitude(), lastReceivedLocation.getLongitude());
             marker.setPosition(position);
             marker.setVisible(true);
+            mapController.animateTo(position);
             mapView.invalidate();
         }
     }
