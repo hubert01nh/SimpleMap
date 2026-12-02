@@ -53,9 +53,12 @@ dependencies {
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
+    implementation(libs.room.common)
+    implementation(libs.room.runtime)
     implementation(libs.swiperefreshlayout)
     implementation(libs.osmdroid.android)
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
+    annotationProcessor(libs.room.compiler)
 }

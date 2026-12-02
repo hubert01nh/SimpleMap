@@ -7,6 +7,11 @@
         android:title="Udostępnij lokalizację"/>
 
     <item
+        android:id="@+id/menu_main_center_map"
+        android:icon="@android:drawable/ic_menu_compass"
+        android:title="Wycentruj mapę na twojej pozycji"/>
+
+    <item
         android:id="@+id/menu_main_grid_lines"
         android:icon="@android:drawable/ic_menu_mapmode"
         android:title="Przełącz siatkę geograficzną"/>
@@ -15,6 +20,11 @@
         android:id="@+id/menu_main_save_coordinates"
         android:icon="@android:drawable/ic_menu_save"
         android:title="Zapisz koordynaty mapy"/>
+
+    <item
+        android:id="@+id/menu_main_screenshot"
+        android:icon="@android:drawable/ic_menu_gallery"
+        android:title="Zapisz screen mapy w galerii"/>
 
     <item
         android:id="@+id/menu_main_archival"
