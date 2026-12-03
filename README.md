@@ -22,6 +22,14 @@ Opcje mapy:
 3. *Robienie screenshota mapy*
 4. *Uruchamianie widoku siatki kartograficznej*
 
+# *Widok zapisanych*
+
+Widok zapisanych lokalizacji w bazie danych Room.
+Opcje:
+1. *Udostępnianie zapisanych lokalizacji*
+2. *Usuwanie zapisanych lokalizacji*
+3. *Wyświetlanie zapisanych lokalizacji na mapie*
+
 # *Pobieranie pogody*
 Pobieranie danych pogodowych z API OpenWeather za pomocą:
 - URL.openConnection()
@@ -33,3 +41,10 @@ Pobieranie danych pogodowych z API OpenWeather za pomocą:
 | `loadWeather()`             | **otrzymuje dane i wyświetla odpowiedź**|
 | `formatWeather()`           | **formatuje odpowiedź JSON na String**|
 | `HttpRequest.executeGet()`  | **wysyła żądanie danych dla serwera**|
+
+---
+*Żeby pobieranie pogody działało, trzeba w głównym folderze projektowym stworzyć plik  ```.env```  z zapisem\*:*
+```
+OPENWEATHER_API_KEY x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9
+```
+*\*ciąg x-ów i 9-tek to 32-znakowy klucz API.*
