@@ -18,7 +18,7 @@ public final class HttpRequest {
             connection.setReadTimeout(5000);
             connection.setUseCaches(true);
             connection.setRequestProperty("Accept", "application/json");
-            connection.setRequestProperty("User-Agent", "SimpleMap/0.2.0 (com.SimpleMap.hubertN.weatherLogic)");
+            connection.setRequestProperty("User-Agent", "SimpleMap/0.3.0 (com.SimpleMap.hubertN.weatherLogic)");
 
             int responseCode = connection.getResponseCode();
             InputStream inputStream = (responseCode >= 200 && responseCode < 300) ? connection.getInputStream() : connection.getErrorStream();

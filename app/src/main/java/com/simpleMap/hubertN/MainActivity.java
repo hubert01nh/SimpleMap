@@ -741,6 +741,7 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
             lastReceivedLocation = location;
             saveLocationLog();
 
+            updateCoordinates();
             updateMapMarker("show");
             nrPomiaru++;
             Log.i(TAG, nrPomiaru + " pomiar: " + location.getProvider() + " " + lastReceivedLocation.getLongitude() + " " + lastReceivedLocation.getLatitude());

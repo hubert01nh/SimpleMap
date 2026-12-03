@@ -168,7 +168,8 @@ public class WeatherActivity extends AppCompatActivity {
 
         result.append(String.format(Locale.getDefault(), "Temperatura: %.1f °C\n", main.getDouble("temp")));
         result.append(String.format(Locale.getDefault(), "Odczuwalna: %.1f °C\n", main.optDouble("feels_like", Double.NaN)));
-        result.append(String.format(Locale.getDefault(), "Minimum / maksimum: %.1f / %.1f °C\n", main.optDouble("temp_min", Double.NaN), main.optDouble("temp_max", Double.NaN)));
+        result.append(String.format(Locale.getDefault(), "Najmniej: %.1f °C\n", main.optDouble("temp_min", Double.NaN)));
+        result.append(String.format(Locale.getDefault(), "Najwięcej: %.1f °C\n", main.optDouble("temp_max", Double.NaN)));
 
         result.append("Wilgotność: ").append(main.optInt("humidity")).append(" %\n");
         result.append("Ciśnienie: ").append(main.optInt("pressure")).append(" hPa\n");
