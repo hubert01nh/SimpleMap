@@ -30,21 +30,18 @@ Opcje:
 2. *Usuwanie zapisanych lokalizacji*
 3. *Wyświetlanie zapisanych lokalizacji na mapie*
 
-# *Pobieranie pogody*
-Pobieranie danych pogodowych z API OpenWeather za pomocą:
-- URL.openConnection()
-- setRequestMethod()
-- getInputStream()
+# *Widok pogody*
 
-| metoda | robi |
-|---|---|
-| `loadWeather()`             | **otrzymuje dane i wyświetla odpowiedź**|
-| `formatWeather()`           | **formatuje odpowiedź JSON na String**|
-| `HttpRequest.executeGet()`  | **wysyła żądanie danych dla serwera**|
+Opcje:
+1. *Udostępnianie pobranej pogody*
+2. *Zmienianie domyślnego miasta*
 
----
-*Żeby pobieranie pogody działało, trzeba w głównym folderze projektowym stworzyć plik  ```.env```  z zapisem\*:*
+Dane są pobierane za pomocą API OpenWeather. 
+Żeby pobieranie pogody działało, trzeba w głównym 
+folderze projektowym mieć plik  ```.env```  z zapisem:
+
 ```
 OPENWEATHER_API_KEY x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9
 ```
-*\*ciąg x-ów i 9-tek to 32-znakowy klucz API.*
+
+*ciąg x-ów i 9-tek to 32-znakowy klucz API.*
