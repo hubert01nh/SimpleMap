@@ -2,6 +2,7 @@ package com.simpleMap.hubertN;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
@@ -17,6 +18,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.transition.AutoTransition;
 import androidx.transition.TransitionManager;
@@ -41,7 +43,12 @@ public class WeatherActivity extends AppCompatActivity {
     private ImageButton railExpandButton;
     private boolean railExpanded = false;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
-    private static final String DEFAULT_CITY = "Warszawa";
+    private static final String PREFS_NAME = "weather_preferences";
+    private static final String KEY_DEFAULT_CITY = "default_city";
+    private SharedPreferences weatherPreferences;
+    private String defaultCity = "Warszawa";
+    private String lastWeatherText;
+    private String lastWeatherCity;
     private StringBuilder result;
     private String loadedCity;
     private EditText miasto;
@@ -60,11 +67,17 @@ public class WeatherActivity extends AppCompatActivity {
 
     private void initWeatherLayout() {
         miasto = findViewById(R.id.miasto);
-        miasto.setText(DEFAULT_CITY);
-        miasto.setHint(DEFAULT_CITY);
         pobierz_Button = findViewById(R.id.pobierz_dane);
         dane_textView = findViewById(R.id.dane_pogoda);
 
+        weatherPreferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+        defaultCity = weatherPreferences.getString(KEY_DEFAULT_CITY, "Warszawa");
+
+        if (defaultCity.trim().isEmpty()) defaultCity = "Warszawa";
+        defaultCity = defaultCity.trim();
+
+        miasto.setText(defaultCity);
+        miasto.setHint(defaultCity);
         pobierz_Button.setOnClickListener(view -> loadWeather());
     }
 
@@ -137,6 +150,8 @@ public class WeatherActivity extends AppCompatActivity {
                     if (isFinishing() || isDestroyed()) return;
                     pobierz_Button.setEnabled(true);
                     miasto.setEnabled(true);
+                    lastWeatherText = formatted;
+                    lastWeatherCity = loadedCity;
                     dane_textView.setText(formatted);
                 });
             } catch (Exception exception) {
@@ -204,8 +219,39 @@ public class WeatherActivity extends AppCompatActivity {
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
         if (id == R.id.menu_weather_share) {
+            if (lastWeatherText == null || lastWeatherText.trim().isEmpty()) {
+                Toast.makeText(this, "Najpierw pobierz dane pogodowe.", Toast.LENGTH_SHORT).show();
+                return true;
+            }
+
+            Intent shareIntent = new Intent(Intent.ACTION_SEND);
+            shareIntent.setType("text/plain");
+            shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Pogoda - " + lastWeatherCity);
+            shareIntent.putExtra(Intent.EXTRA_TEXT, lastWeatherText);
+            startActivity(Intent.createChooser(shareIntent, "Udostępnij pogodę"));
             return true;
         } else if (id == R.id.menu_weather_default) {
+            View dialogView = getLayoutInflater().inflate(R.layout.setdefaultcity_dialoglayout, null);
+            EditText cityInput = dialogView.findViewById(R.id.cityInput);
+            cityInput.setText(defaultCity);
+            cityInput.setSelection(cityInput.length());
+
+            new AlertDialog.Builder(this)
+                    .setTitle("Zmień domyślne miasto")
+                    .setMessage("Wpisz nazwę miasta:")
+                    .setView(dialogView)
+                    .setPositiveButton("Zapisz", (dialog, which) -> {
+                        if (cityInput.getText().toString().trim().isEmpty()) {
+                            Toast.makeText(this, "Nazwa miasta nie może być pusta.", Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+
+                        defaultCity = cityInput.getText().toString().trim();
+                        weatherPreferences.edit().putString(KEY_DEFAULT_CITY, defaultCity).apply();
+                        miasto.setText(defaultCity);
+                        miasto.setHint(defaultCity);
+                        Toast.makeText(this, "Zmieniono domyślne miasto na: " + defaultCity, Toast.LENGTH_SHORT).show();
+                    }).setNegativeButton("Anuluj", null).show();
             return true;
         }
         return super.onOptionsItemSelected(item);
